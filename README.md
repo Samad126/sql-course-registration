@@ -1,6 +1,19 @@
 # Universitet Kurs Qeydiyyatı Sistemi
 **University Course Registration Database**
 
+## Quraşdırma (Setup)
+
+Layihəni klonladıqdan sonra bir dəfə aşağıdakı əmri işə salın:
+
+```bash
+./setup.sh
+```
+
+Bu əmr git hook-larını aktivləşdirir. Hook-lar aşağıdakı qaydaları yoxlayır:
+
+- **Branch adı:** `<type>/<qisa-kebab-izah>` (məs. `feat/add-orders-table`). Tiplər: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `hotfix`.
+- **Commit mesajı:** `type(scope?): izah` (məs. `feat: add orders table`). Tiplər: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+
 ## 1. Normallaşdırma
 
 Verilənlər bazasının layihələndirilməsi zamanı üç normallaşdırma mərhələsindən istifadə edilmişdir.
