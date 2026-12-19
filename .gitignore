@@ -1,0 +1,10 @@
+# Environment files
+.env
+.env.*
+*.env
+
+# Keep the example/template files
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template

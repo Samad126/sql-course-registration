@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+branch=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+
+allowed='^(main|master|develop)$'
+pattern='^(feat|fix|docs|refactor|test|chore|hotfix)/[a-z0-9]+(-[a-z0-9]+)*$'
+
+if [[ $branch =~ $allowed ]] || [[ $branch =~ $pattern ]]; then
+  exit 0
+fi
+
+echo "ERROR: invalid branch name: \"$branch\""
+echo "Expected: <type>/<short-kebab-description>"
+echo "Types: feat fix docs refactor test chore hotfix"
+echo "Example: feat/add-orders-table"
+echo "Rename with: git branch -m <new-name>"
+exit 1

@@ -1,0 +1,24 @@
+name: conventions
+on: [pull_request]
+
+jobs:
+  branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if ! [[ $BRANCH =~ ^(feat|fix|docs|refactor|test|chore|hotfix)/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "Invalid branch name: $BRANCH"
+            echo "Expected <type>/<kebab-description>, e.g. feat/add-orders-table"
+            exit 1
+          fi
+
+  commit-messages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: wagoid/commitlint-github-action@v6
