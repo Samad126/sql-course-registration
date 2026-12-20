@@ -33,3 +33,13 @@ CREATE TABLE student_phones (
     CONSTRAINT fk_student_phones_student
         FOREIGN KEY (student_id) REFERENCES students (student_id) ON DELETE CASCADE
 );
+
+CREATE TABLE courses (
+    course_code   VARCHAR(10) PRIMARY KEY,
+    course_title  VARCHAR(150) NOT NULL,
+    credits       INT NOT NULL,
+    instructor_id INT NOT NULL,
+    CONSTRAINT chk_courses_credits CHECK (credits BETWEEN 1 AND 6),
+    CONSTRAINT fk_courses_instructor
+        FOREIGN KEY (instructor_id) REFERENCES instructors (instructor_id)
+);
