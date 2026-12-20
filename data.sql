@@ -50,3 +50,15 @@ INSERT INTO student_phones (student_id, phone) VALUES
     ('S113', '051-234-5670'),
     ('S114', '077-345-6701'),
     ('S115', '050-456-7012');
+
+INSERT INTO courses (course_code, course_title, credits, instructor_id) VALUES
+    ('CS101', 'Proqramlaşdırmaya giriş', 4, 1),
+    ('CS150', 'Veb proqramlaşdırma', 3, 3),
+    ('CS205', 'Verilənlər bazası', 3, 3),
+    ('CS310', 'Alqoritmlər', 5, 1),
+    ('MATH150', 'Riyazi analiz', 4, 6),
+    ('MATH201', 'Xətti cəbr', 3, 2),
+    ('ECON110', 'Mikroiqtisadiyyat', 3, 4),
+    ('ECON220', 'Makroiqtisadiyyat', 3, 4),
+    ('PHYS101', 'Ümumi fizika', 4, 5),
+    ('PHYS210', 'Kvant mexanikası', 5, 5);
