@@ -43,3 +43,16 @@ CREATE TABLE courses (
     CONSTRAINT fk_courses_instructor
         FOREIGN KEY (instructor_id) REFERENCES instructors (instructor_id)
 );
+
+CREATE TABLE enrollments (
+    student_id  VARCHAR(10) NOT NULL,
+    course_code VARCHAR(10) NOT NULL,
+    semester    VARCHAR(30) NOT NULL,
+    grade       DECIMAL(5,2) NOT NULL,
+    CONSTRAINT pk_enrollments PRIMARY KEY (student_id, course_code, semester),
+    CONSTRAINT chk_enrollments_grade CHECK (grade BETWEEN 0 AND 100),
+    CONSTRAINT fk_enrollments_student
+        FOREIGN KEY (student_id) REFERENCES students (student_id),
+    CONSTRAINT fk_enrollments_course
+        FOREIGN KEY (course_code) REFERENCES courses (course_code)
+);
