@@ -104,3 +104,10 @@ INSERT INTO enrollments (student_id, course_code, semester, grade) VALUES
     ('S112', 'CS205', 'Yaz 2026', 59.00),
     ('S113', 'CS310', 'Payız 2026', 99.00),
     ('S113', 'MATH201', 'Yaz 2026', 87.00);
+
+INSERT INTO enrollments (student_id, course_code, semester, grade) VALUES
+    ('S102', 'CS150', 'Payız 2026', 79.00),
+    ('S103', 'PHYS101', 'Payız 2026', 97.00),
+    ('S110', 'MATH150', 'Yaz 2026', 66.00),
+    ('S114', 'CS150', 'Yaz 2026', 80.00),
+    ('S114', 'PHYS101', 'Yaz 2026', 75.00);
