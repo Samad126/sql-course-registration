@@ -10,3 +10,11 @@ CREATE TABLE departments (
     department_name VARCHAR(100) NOT NULL UNIQUE,
     dept_building   VARCHAR(100) NOT NULL
 );
+
+CREATE TABLE instructors (
+    instructor_id   SERIAL PRIMARY KEY,
+    instructor_name VARCHAR(100) NOT NULL,
+    department_id   INT NOT NULL,
+    CONSTRAINT fk_instructors_department
+        FOREIGN KEY (department_id) REFERENCES departments (department_id)
+);
