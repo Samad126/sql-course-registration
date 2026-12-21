@@ -69,3 +69,14 @@ JOIN courses c ON c.course_code = e.course_code
 WHERE e.semester = 'Payız 2026'
 GROUP BY s.student_id, s.student_name
 ORDER BY total_credits DESC, s.student_name;
+
+-- Q11: UPDATE: qiymət səhv daxil edilib, S108 tələbəsinin PHYS101 kursundakı qiymətini 55-dən 65-ə dəyiş.
+UPDATE enrollments
+SET grade = 65.00
+WHERE student_id = 'S108' AND course_code = 'PHYS101' AND semester = 'Payız 2026'
+RETURNING student_id, course_code, semester, grade;
+
+-- Q12: DELETE: S112 tələbəsi CS205 kursundan (Yaz 2026) çıxır, həmin bir qeydiyyatı sil.
+DELETE FROM enrollments
+WHERE student_id = 'S112' AND course_code = 'CS205' AND semester = 'Yaz 2026'
+RETURNING student_id, course_code, semester, grade;
