@@ -52,3 +52,20 @@ WHERE e.semester = 'Payız 2026'
 GROUP BY s.student_id, s.student_name
 HAVING COUNT(*) > 3
 ORDER BY course_count DESC, s.student_name;
+
+-- Q9: Orta qiyməti bütün qiymətlərin orta qiymətindən yüksək olan tələbələri tap (alt sorğu).
+SELECT s.student_id, s.student_name, ROUND(AVG(e.grade), 2) AS avg_grade
+FROM students s
+JOIN enrollments e ON e.student_id = s.student_id
+GROUP BY s.student_id, s.student_name
+HAVING AVG(e.grade) > (SELECT AVG(grade) FROM enrollments)
+ORDER BY avg_grade DESC;
+
+-- Q10: Hər tələbənin Payız 2026 semestrində götürdüyü ümumi krediti çoxdan aza doğru göstər.
+SELECT s.student_id, s.student_name, SUM(c.credits) AS total_credits
+FROM enrollments e
+JOIN students s ON s.student_id = e.student_id
+JOIN courses c ON c.course_code = e.course_code
+WHERE e.semester = 'Payız 2026'
+GROUP BY s.student_id, s.student_name
+ORDER BY total_credits DESC, s.student_name;
