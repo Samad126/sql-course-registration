@@ -28,3 +28,27 @@ FROM courses c
 JOIN instructors i ON i.instructor_id = c.instructor_id
 JOIN departments d ON d.department_id = i.department_id
 ORDER BY d.department_name, c.course_code;
+
+-- Q6: Hər kursdakı tələbələrin sayını göstər, 0 tələbəsi olan kurslar da daxil (LEFT JOIN + GROUP BY).
+SELECT c.course_code, c.course_title, COUNT(DISTINCT e.student_id) AS student_count
+FROM courses c
+LEFT JOIN enrollments e ON e.course_code = c.course_code
+GROUP BY c.course_code, c.course_title
+ORDER BY student_count DESC, c.course_code;
+
+-- Q7: Hər kursun orta qiymətini göstər, yalnız ən azı 3 tələbəsi olan kurslar üçün (HAVING).
+SELECT c.course_code, c.course_title, COUNT(DISTINCT e.student_id) AS student_count, ROUND(AVG(e.grade), 2) AS avg_grade
+FROM courses c
+JOIN enrollments e ON e.course_code = c.course_code
+GROUP BY c.course_code, c.course_title
+HAVING COUNT(DISTINCT e.student_id) >= 3
+ORDER BY avg_grade DESC;
+
+-- Q8: Payız 2026 semestrində 3-dən çox kurs götürən tələbələri tap.
+SELECT s.student_id, s.student_name, COUNT(*) AS course_count
+FROM enrollments e
+JOIN students s ON s.student_id = e.student_id
+WHERE e.semester = 'Payız 2026'
+GROUP BY s.student_id, s.student_name
+HAVING COUNT(*) > 3
+ORDER BY course_count DESC, s.student_name;
