@@ -2,7 +2,7 @@
 
 **University Course Registration Database**
 
-Fənn: Verilənlər bazası, Payız 2026. Bu layihə universitetin Qeydiyyat ofisinin bir böyük cədvəldə saxladığı məlumatı normallaşdırılmış (3NF) relyasiyalı verilənlər bazası ilə əvəz edir.
+Fənn: Praktikum: Python ilə data mühəndisliy, Payız 2026. Bu layihə universitetin Qeydiyyat ofisinin bir böyük cədvəldə saxladığı məlumatı normallaşdırılmış (3NF) relyasiyalı verilənlər bazası ilə əvəz edir.
 
 ## Komanda
 
